@@ -1,0 +1,22 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "k": {
+      "$fam": {
+        ".read": "$fam.matches(/^[0-9a-f]{64}$/)",
+        ".write": "$fam.matches(/^[0-9a-f]{64}$/)",
+        "ops": {
+          "$id": {
+            ".validate": "newData.hasChildren(['j','a','m','t']) && newData.child('a').isNumber() && newData.child('j').isString() && newData.child('j').val().length < 20"
+          }
+        },
+        "jars": {
+          "$jar": {
+            "goal": { ".validate": "newData.isNumber() && newData.val() > 0" }
+          }
+        }
+      }
+    }
+  }
+}
